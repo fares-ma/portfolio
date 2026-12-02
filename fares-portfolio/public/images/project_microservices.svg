@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#050510" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="#050510" />
+  <rect width="1200" height="900" fill="url(#grid)" />
+  <rect width="1200" height="900" fill="url(#glow)" />
+
+  <text x="60" y="74" fill="#06B6D4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="4">.NET ASPIRE · CLEAN ARCHITECTURE · DDD · CQRS</text>
+  <text x="60" y="122" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">E-COMMERCE MICROSERVICES PLATFORM</text>
+  <text x="60" y="156" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">5 Independently Deployable Services · Sync gRPC · Async RabbitMQ/MassTransit · API v1/v2</text>
+
+  <rect x="60" y="200" width="340" height="84" rx="14" fill="#0a0f1f" stroke="#06B6D4" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="230" y="236" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Ocelot API Gateway</text>
+  <text x="230" y="264" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="13">Routing · Rate Limiting · v1 / v2</text>
+
+  <rect x="430" y="200" width="340" height="84" rx="14" fill="#0a0f1f" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="600" y="236" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Duende IdentityServer</text>
+  <text x="600" y="264" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">OAuth2 · JWT · Identity Service</text>
+
+  <rect x="800" y="200" width="340" height="84" rx="14" fill="#0a0f1f" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5" />
+  <text x="970" y="236" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">.NET Aspire Host</text>
+  <text x="970" y="264" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Service Discovery · Docker Compose</text>
+
+  <line x1="230" y1="284" x2="230" y2="346" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="600" y1="284" x2="600" y2="346" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="158" y1="346" x2="1042" y2="346" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="2" />
+
+  <g>
+    <rect x="60" y="382" width="196" height="168" rx="16" fill="#0a0515" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" />
+    <text x="158" y="424" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="12">SERVICE 01</text>
+    <text x="158" y="458" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Catalog</text>
+    <rect x="92" y="486" width="132" height="34" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+    <text x="158" y="508" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">MongoDB</text>
+  </g>
+
+  <g>
+    <rect x="281" y="382" width="196" height="168" rx="16" fill="#0a0515" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="379" y="424" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="12">SERVICE 02</text>
+    <text x="379" y="458" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Basket</text>
+    <rect x="313" y="486" width="132" height="34" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+    <text x="379" y="508" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">Redis · v1/v2</text>
+  </g>
+
+  <g>
+    <rect x="502" y="382" width="196" height="168" rx="16" fill="#0a0515" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="600" y="424" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="12">SERVICE 03</text>
+    <text x="600" y="458" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Discount</text>
+    <rect x="526" y="486" width="148" height="34" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+    <text x="600" y="508" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">gRPC · Postgres</text>
+  </g>
+
+  <g>
+    <rect x="723" y="382" width="196" height="168" rx="16" fill="#0a0515" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="821" y="424" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="12">SERVICE 04</text>
+    <text x="821" y="458" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Ordering</text>
+    <rect x="747" y="486" width="148" height="34" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+    <text x="821" y="508" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">SQL · CQRS</text>
+  </g>
+
+  <g>
+    <rect x="944" y="382" width="196" height="168" rx="16" fill="#0a0515" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" />
+    <text x="1042" y="424" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="12">SERVICE 05</text>
+    <text x="1042" y="458" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Identity</text>
+    <rect x="976" y="486" width="132" height="34" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.45" />
+    <text x="1042" y="508" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13">SQL Server</text>
+  </g>
+
+  <line x1="477" y1="466" x2="502" y2="466" stroke="#06B6D4" stroke-width="2.5" />
+
+  <rect x="60" y="608" width="1080" height="96" rx="16" fill="#0a0f1f" stroke="#06B6D4" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="600" y="650" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">RabbitMQ · MassTransit Event Bus</text>
+  <text x="600" y="680" text-anchor="middle" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="14">Asynchronous Event-Driven Checkout · BasketCheckoutEvent → Ordering Consumer</text>
+
+  <rect x="60" y="736" width="1080" height="96" rx="16" fill="#0a0515" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" />
+  <text x="600" y="778" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Centralized Observability &amp; Telemetry</text>
+  <text x="600" y="808" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="14">OpenTelemetry Distributed Tracing · Serilog Structured Logs · Elasticsearch · Logstash · Kibana</text>
+</svg>

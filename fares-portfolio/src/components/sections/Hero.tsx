@@ -99,7 +99,7 @@ export default function Hero() {
               <a target="_blank" href="https://www.linkedin.com/in/fares-mohamed-dotnet/" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
                 <LinkedinIcon className="w-6 h-6 text-white" />
               </a>
-              <a href="mailto:farsagwa6@gmail.com" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
+              <a href="mailto:farsagwa9@gmail.com" aria-label="Email Fares Mohamed" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
                 <EmailIcon className="w-6 h-6 text-white" />
               </a>
             </div>
@@ -149,7 +149,7 @@ export default function Hero() {
               <a target="_blank" href="https://www.linkedin.com/in/fares-mohamed-dotnet/" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
                 <LinkedinIcon className="w-5 h-5 text-white" />
               </a>
-              <a href="mailto:farsagwa6@gmail.com" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
+              <a href="mailto:farsagwa9@gmail.com" aria-label="Email Fares Mohamed" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
                 <EmailIcon className="w-5 h-5 text-white" />
               </a>
             </div>

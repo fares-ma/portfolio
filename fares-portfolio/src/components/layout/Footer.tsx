@@ -63,7 +63,7 @@ export default function Footer() {
           <h2 className="text-5xl md:text-8xl font-heading font-extrabold leading-none text-white/90">
             Let's create<br/>something<br/>epic together.
           </h2>
-          <a href="mailto:farsagwa6@gmail.com" className="text-2xl font-medium text-accent hover:text-white transition-colors">farsagwa6@gmail.com</a>
+          <a href="mailto:farsagwa9@gmail.com" className="text-2xl font-medium text-accent hover:text-white transition-colors">farsagwa9@gmail.com</a>
         </div>
         
         <div className="flex flex-col items-end gap-10 mt-20 md:mt-0">
