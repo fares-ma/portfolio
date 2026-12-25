@@ -159,6 +159,40 @@ describe("Portfolio ui-sdk integration", () => {
     expect(await screen.findByText("Copied to clipboard")).toBeTruthy();
   });
 
+  test("Contact form opens WhatsApp with the message already written", async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    render(<Contact />);
+
+    await user.type(screen.getByLabelText("Your Email"), "client@company.com");
+    await user.type(screen.getByLabelText("Project Message"), "Need an API & a dashboard");
+    await user.click(screen.getByRole("button", { name: "Send Inquiry" }));
+
+    const url = new URL(String(open.mock.calls[0][0]));
+    expect(url.origin + url.pathname).toBe("https://wa.me/201064540407");
+    expect(url.searchParams.get("text")).toContain("Need an API & a dashboard");
+    expect(url.searchParams.get("text")).toContain("client@company.com");
+    open.mockRestore();
+  });
+
+  test("a project's details open in a window and close with focus return", async () => {
+    const user = userEvent.setup();
+    render(<Projects />);
+
+    const trigger = screen.getByRole("button", { name: "Project details: Travel Booking System" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Travel Booking System" });
+    expect(within(dialog).getByRole("heading", { name: "The problem" })).toBeTruthy();
+    expect(within(dialog).getByRole("heading", { name: "The solution" })).toBeTruthy();
+    expect(within(dialog).getByRole("heading", { name: "Technologies" })).toBeTruthy();
+
+    await user.click(within(dialog).getByRole("button", { name: "Close project details" }));
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Travel Booking System" })).toBeNull();
+    });
+    expect(document.activeElement).toBe(trigger);
+  });
+
   test("an agent can inspect skills, filter projects, fill contact fields, and confirm sending", async () => {
     const onSend = vi.fn();
     render(
