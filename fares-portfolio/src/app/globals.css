@@ -1,22 +1,21 @@
 @layer ui-sdk;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Mr+De+Haviland&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #050510;
-  --color-surface: #0a0515;
-  --color-border: #1e1e2e;
-  --color-accent: #06B6D4;
-  --color-accent-glow: #06B6D420;
-  --color-text: #f1f5f9;
-  --color-muted: #64748b;
-  
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --font-signature: "Mr De Haviland", cursive;
-  --font-fancy: "Playfair Display", serif;
+  --color-bg: #0d0507;
+  --color-wine-950: #14050a;
+  --color-wine-900: #20070d;
+  --color-wine-800: #2e0813;
+  --color-wine-700: #410c1c;
+  --color-wine-600: #571227;
+  --color-wine-500: #6e1a33;
+  --color-accent: #f0bd57;
+  --color-cream: #f4e9d8;
+
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 * {
@@ -24,29 +23,29 @@
 }
 
 html {
-  background-color: #050510;
+  background-color: var(--color-bg);
   scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
+  color: var(--color-cream);
+  font-family: var(--font-inter), sans-serif;
 }
 
 ::selection {
-  background: #06B6D4;
-  color: #050510;
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 ::-webkit-scrollbar {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #050510;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #06B6D4;
+  background: var(--color-accent);
   border-radius: 2px;
 }
 
@@ -67,5 +66,11 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 

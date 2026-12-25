@@ -1,166 +1,218 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { motion, useScroll, useTransform } from "framer-motion";
+import CapStop from "@/components/ui/CapStop";
 import { GithubIcon, LinkedinIcon, EmailIcon } from "@/components/ui/Icons";
-import FaresSignature from "@/components/ui/FaresSignature";
+import { LOADER_OPENING } from "@/components/ui/Loader";
+import ScrubbedVideo from "@/components/ui/ScrubbedVideo";
+import SplitTitle from "@/components/ui/SplitTitle";
+import { prefersReducedMotion, useReducedMotion } from "@/lib/motion";
+import { silhouetteAt } from "@/lib/silhouette";
+
+const VIDEO_ALT = "Fares in a graduation gown, reading in a dark hall as gold light rises from the open book, gathers into a graduation cap and carries it up";
+/** The upright clip for phones is taller and narrower than the frame that the layers are laid out in. */
+const PICTURE = "absolute inset-0 h-full w-full object-cover max-md:top-[-38.65%] max-md:left-[36.98%] max-md:h-[154.6%] max-md:w-[48.92%]";
+
+/** The next section slides over the last screen of this one, so the story takes 2.6 of its 3.6 screens of scrolling. */
+const STORY = 2.6 / 3.6;
+/** Point in the story where the video reaches its last frame. */
+const VIDEO_END = 0.72;
+/** When the cap comes down into the page, after it has left the top of the video. */
+const FLIGHT = [0.67, 0.88];
+
+const socials = [
+  { name: "GitHub", href: "https://github.com/fares-ma", icon: GithubIcon },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/fares-mohamed-dotnet/", icon: LinkedinIcon },
+  { name: "Email Fares Mohamed", href: "mailto:farsagwa9@gmail.com", icon: EmailIcon },
+];
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
+  const maskRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [covered, setCovered] = useState(false);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Create a master timeline that delays its visible animations until the preloader finishes sliding up
-      const tl = gsap.timeline({ delay: 2.0 });
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
+  const progress = useTransform(scrollYProgress, (value) => (reducedMotion ? 0 : Math.min(1, value / STORY)));
+  // The lights go down as the next section comes up.
+  const dusk = useTransform(scrollYProgress, [0, 0.68, 0.94, 1], [0, 0, 1, 1]);
+  const darkness = useTransform(dusk, (value) => (reducedMotion ? 0 : value * 0.88));
+  const videoProgress = useTransform(progress, [0, VIDEO_END], [0, 1]);
+  const copyOpacity = useTransform(progress, [0, 0.05, 0.18, 1], [1, 1, 0, 0]);
+  const copyY = useTransform(progress, [0, 0.05, 0.2, 1], [0, 0, -70, -70]);
+  const copyVisibility = useTransform(progress, (value) => (value > 0.18 ? "hidden" : "visible"));
+  const nameX = useTransform(progress, [0, 0.3, 1], ["0cqw", "-6cqw", "-6cqw"]);
+  // Gone before the cap takes shape and rises through it.
+  const nameOpacity = useTransform(progress, [0, 0.12, 0.26, 1], [1, 1, 0, 0]);
+  // Follows the light in the video, which calms down again once the cap has left.
+  const bookPower = useTransform(progress, [0, 0.07, 0.28, 0.57, VIDEO_END, 1], [0.1, 0.1, 1, 1, 0.34, 0.34]);
+  const bookLight = useTransform(() => bookPower.get() * (1 - dusk.get()));
+  const flown = useTransform(progress, FLIGHT, [0, 1]);
 
-      // 1. Name letters staggered typing animation
-      tl.fromTo(".name-char",
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, stagger: 0.05, duration: 0.4, ease: "power2.out" },
-        0 // starts at delay + 0
-      );
-
-      // 2. Subtitle words staggered reveal
-      tl.fromTo(".subtitle-word",
-        { opacity: 0, y: "100%" },
-        { opacity: 1, y: "0%", stagger: 0.04, duration: 0.6, ease: "power3.out" },
-        0.4
-      );
-
-      // 4. CTA Button and Social Icons fade-in
-      tl.fromTo(".hero-animate-in",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, stagger: 0.1, duration: 0.8, ease: "power3.out" },
-        1.0
-      );
-
-      // 5. Scroll indicator fade-in
-      tl.fromTo(".hero-scroll-indicator",
-        { opacity: 0, y: -10 },
-        { opacity: 1, y: 0, duration: 0.8 },
-        1.6
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
+  // Keeps the cut-out for the head on the head while the camera pushes in, and the name still inside it.
+  const trackSilhouette = useCallback((seconds: number) => {
+    const { mask, content } = silhouetteAt(seconds);
+    if (maskRef.current) maskRef.current.style.transform = mask;
+    if (nameRef.current) nameRef.current.style.transform = content;
   }, []);
 
-  const splitLetters = (text: string) => {
-    return text.split("").map((char, index) => (
-      <span key={index} className="name-char inline-block">
-        {char === " " ? "\u00A0" : char}
-      </span>
-    ));
-  };
-
-  const splitWords = (text: string) => {
-    return text.split(" ").map((word, index) => (
-      <span key={index} className="inline-block overflow-hidden mr-2">
-        <span className="subtitle-word inline-block">
-          {word}
-        </span>
-      </span>
-    ));
-  };
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let entrance: gsap.core.Timeline | undefined;
+    const ctx = gsap.context(() => {
+      entrance = gsap
+        .timeline({ paused: !document.body.classList.contains("loaded") })
+        .fromTo(".hero-frame", { scale: 1.12 }, { scale: 1, duration: 2.8, ease: "power2.out" }, 0.3)
+        .fromTo(
+          ".hero-name-char",
+          { yPercent: 115 },
+          { yPercent: 0, stagger: 0.04, duration: 1.3, ease: "power4.out" },
+          0.8
+        )
+        .fromTo(
+          ".hero-copy-item",
+          { opacity: 0, y: 26 },
+          { opacity: 1, y: 0, stagger: 0.09, duration: 1, ease: "power3.out" },
+          1.3
+        );
+    }, containerRef);
+    const enter = () => entrance?.play();
+    window.addEventListener(LOADER_OPENING, enter);
+    return () => {
+      window.removeEventListener(LOADER_OPENING, enter);
+      ctx.revert();
+    };
+  }, []);
 
   return (
-    <section ref={containerRef} id="hero" className="relative w-full h-screen flex flex-col overflow-hidden bg-[#050510]">
-      {/* Background Image with parallax-like overlay */}
-      <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/hero_bg.png')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050510]/30 via-[#050510]/50 to-[#050510]" />
-      </div>
+    <section
+      ref={containerRef}
+      id="hero"
+      className={`relative w-full bg-bg ${reducedMotion ? "h-svh" : "-mb-[100svh] h-[460svh]"}`}
+    >
+      <div className="sticky top-0 h-svh overflow-hidden [container-type:size]">
+        {/* The video's own frame, covering the screen, so the layers in it line up with the picture */}
+        <div className="hero-frame absolute top-(--fy) left-(--fx) h-(--fh) w-(--fw) [--fh:calc(var(--fw)/1.7778)] [--fw:calc(var(--pw)*2.0444)] [--fx:calc(50cqw-var(--pw)*1.256)] [--fy:calc(30cqh-var(--pw)*0.0889)] [--pw:max(100cqw,56.25cqh)] md:[--fw:max(100cqw,177.78cqh)] md:[--fx:calc((100cqw-var(--fw))*0.64)] md:[--fy:calc((100cqh-var(--fh))*0.2)]">
+          {/* Only until the video is up, so that the still never shows round a moving picture */}
+          <picture className={covered && !reducedMotion ? "invisible" : undefined}>
+            <source media="(min-width: 768px)" srcSet="/images/graduation.webp" />
+            <img src="/images/graduation-portrait.webp" alt={reducedMotion ? VIDEO_ALT : ""} fetchPriority="high" className={PICTURE} />
+          </picture>
+          {!reducedMotion && (
+            <ScrubbedVideo
+              src="/videos/graduation.mp4"
+              portraitSrc="/videos/graduation-portrait.mp4"
+              label={VIDEO_ALT}
+              progress={videoProgress}
+              onFrame={trackSilhouette}
+              onCover={setCovered}
+              className={PICTURE}
+            />
+          )}
 
-      {/* Main Content */}
-      <div className="relative z-10 w-full h-full flex">
-        <div className="w-full max-w-[92%] mx-auto flex flex-col md:flex-row h-full">
-
-          {/* Left Column: Signature + Availability + Social Icons */}
-          <div className="flex flex-col justify-center md:w-[40%] pt-24 md:pt-0 relative z-20">
-            {/* Handwritten Signature Component */}
-            <div className="relative w-fit mb-6">
-              <FaresSignature className="w-[220px] h-[180px] md:w-[320px] md:h-[260px]" />
-            </div>
-
-            {/* Availability Badge */}
-            <div className="hero-animate-in mb-8 flex flex-col text-left font-mono text-[11px] md:text-xs leading-relaxed text-white/70 uppercase tracking-widest">
-              <span>Available for</span>
-              <span className="text-white font-bold">work &amp; freelance</span>
-            </div>
-
-            {/* Social Icons */}
-            <div className="hero-animate-in hidden md:flex h-16 gap-4 items-end rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 px-4 pb-3 shadow-2xl w-fit">
-              <a target="_blank" href="https://github.com/fares-ma" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
-                <GithubIcon className="w-6 h-6 text-white" />
-              </a>
-              <a target="_blank" href="https://www.linkedin.com/in/fares-mohamed-dotnet/" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
-                <LinkedinIcon className="w-6 h-6 text-white" />
-              </a>
-              <a href="mailto:farsagwa9@gmail.com" aria-label="Email Fares Mohamed" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center shadow-lg">
-                <EmailIcon className="w-6 h-6 text-white" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Name + Subtitle + CV */}
-          <div className="flex flex-col justify-center md:items-end md:text-right md:w-[60%] mt-12 md:mt-0 pt-16 lg:pt-32">
-            {/* Large Name */}
-            <h1 className="font-heading font-extrabold uppercase leading-[0.85] text-white">
-              <div className="block overflow-hidden pb-2 text-[16vw] md:text-[10vw] lg:text-[8vw] tracking-tighter">
-                {splitLetters("Fares")}
+          <motion.div className="absolute inset-0" style={{ opacity: nameOpacity }}>
+            <div
+              ref={maskRef}
+              className="absolute inset-0 origin-top-left md:[mask-image:url(/images/hero-behind-mask.webp)] md:[mask-size:100%_100%]"
+            >
+              <div ref={nameRef} className="absolute inset-0 origin-top-left">
+                <motion.h1
+                  className="absolute top-[calc(13cqh-var(--fy))] left-[calc(-1*var(--fx))] w-[100cqw] text-center font-heading text-[20.5cqw] leading-[0.86] font-bold tracking-[-0.045em] whitespace-nowrap text-cream uppercase md:top-[calc(8.8cqh-var(--fy))] md:text-[12.4cqw]"
+                  style={{ x: nameX }}
+                >
+                  {["Fares", "Mohamed"].map((word, index) => (
+                    <span key={word} className="-mx-[0.08em] overflow-clip px-[0.08em] max-md:block md:inline-block">
+                      {index > 0 && <span className="max-md:hidden">&nbsp;</span>}
+                      <SplitTitle text={word} charClassName="hero-name-char" />
+                    </span>
+                  ))}
+                </motion.h1>
               </div>
-              <div className="block overflow-hidden pb-2 text-[16vw] md:text-[10vw] lg:text-[8vw] tracking-tighter">
-                {splitLetters("Mohamed")}
-              </div>
-            </h1>
-
-            {/* Subtitle */}
-            <div className="mt-6 md:mt-8 flex flex-col md:items-end">
-              <p className="text-lg md:text-2xl font-medium text-white/80 leading-relaxed">
-                {splitWords("Backend .NET Developer")}
-                <br />
-                {splitWords("based in Egypt")}
-              </p>
             </div>
+          </motion.div>
 
-            {/* Download CV Button */}
-            <div className="hero-animate-in mt-8 md:mt-10">
-              <a
-                href="/cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative group overflow-hidden rounded-full p-[2px] inline-block"
-              >
-                <span className="absolute inset-0 bg-gradient-to-r from-accent to-purple-500 rounded-full opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative bg-[#050510] px-8 py-4 rounded-full flex items-center gap-2">
-                  <strong className="tracking-wider text-white text-sm">DOWNLOAD CV</strong>
-                </div>
-              </a>
-            </div>
-
-            {/* Mobile Social Icons */}
-            <div className="hero-animate-in flex md:hidden mt-10 justify-center w-full gap-4">
-              <a target="_blank" href="https://github.com/fares-ma" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
-                <GithubIcon className="w-5 h-5 text-white" />
-              </a>
-              <a target="_blank" href="https://www.linkedin.com/in/fares-mohamed-dotnet/" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
-                <LinkedinIcon className="w-5 h-5 text-white" />
-              </a>
-              <a href="mailto:farsagwa9@gmail.com" aria-label="Email Fares Mohamed" className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-colors border border-white/10 flex items-center justify-center">
-                <EmailIcon className="w-5 h-5 text-white" />
-              </a>
-            </div>
-          </div>
+          {!reducedMotion && (
+            <>
+              <motion.span data-cap-light aria-hidden="true" className="absolute top-[86%] left-[50%]" style={{ opacity: bookLight }} />
+              {/* Out of sight above the spot where the cap in the video leaves the picture */}
+              <CapStop id="aloft" className="absolute top-[calc(-20cqh-var(--fy))] left-[60%] w-[17%] -translate-1/2 md:left-[47%] md:w-[18%]" />
+            </>
+          )}
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="hero-scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 select-none z-10 text-white/50">
-        <span className="font-mono text-xs uppercase tracking-widest">scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent animate-pulse" />
+        <motion.div className="absolute inset-0 bg-bg" style={{ opacity: darkness }} />
+        <div className="absolute inset-x-0 bottom-0 h-[12%] bg-linear-to-t from-bg to-transparent" />
+        {/* Shade for the words, which goes with them so that it never dims the light of the book */}
+        <motion.div className="absolute inset-0" style={{ opacity: copyOpacity }}>
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-bg via-bg/70 to-transparent md:h-1/2 md:via-bg/40" />
+          <div className="absolute bottom-0 left-0 h-3/5 w-1/2 bg-[radial-gradient(ellipse_at_0%_80%,#0d0507cc,transparent_70%)] max-md:hidden" />
+        </motion.div>
+
+        <motion.div
+          className="absolute inset-x-[5%] bottom-[6svh] md:right-auto md:bottom-[9svh] md:left-[4%]"
+          style={{ opacity: copyOpacity, y: copyY, visibility: copyVisibility }}
+        >
+          <p className="hero-copy-item font-heading text-[1.7rem] leading-tight font-medium text-cream md:text-4xl">
+            Backend .NET Developer
+          </p>
+          <p className="hero-copy-item mt-2 text-base text-cream/75 md:text-lg">
+            Based in Egypt, available for work &amp; freelance.
+          </p>
+          <div className="hero-copy-item mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-accent px-7 py-3.5 font-semibold text-bg transition-[background-color,box-shadow] duration-300 hover:bg-[#ffd98a] hover:shadow-[0_0_34px_#f0bd5766] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              Download CV
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full border border-accent/70 bg-bg/40 px-7 py-3.5 font-semibold text-accent backdrop-blur-sm transition-colors duration-300 hover:border-cream hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              Contact me
+            </a>
+          </div>
+          <div className="hero-copy-item mt-6 flex gap-5 md:mt-8">
+            {socials.map(({ name, href, icon: Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                aria-label={name}
+                className="-m-2 rounded p-2 text-cream/70 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <Icon className="h-6 w-6" />
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        {!reducedMotion && (
+          <>
+            <motion.div
+              className="absolute right-[4%] bottom-[9svh] max-md:hidden"
+              style={{ opacity: copyOpacity }}
+              aria-hidden="true"
+            >
+              <div className="hero-copy-item flex items-center gap-4 text-sm text-cream/70">
+                Scroll to light the book
+                <span className="h-14 w-px bg-linear-to-b from-accent to-transparent" />
+              </div>
+            </motion.div>
+
+            <CapStop
+              id="hero"
+              arrival={flown}
+              className="absolute top-[19cqh] left-[47%] w-[min(49cqw,27cqh)] -translate-1/2 md:top-[46cqh] md:left-[31cqw] md:w-[min(62cqw,44cqh)]"
+            />
+          </>
+        )}
       </div>
     </section>
   );
