@@ -1,38 +1,48 @@
 # Fares Mohamed — Backend .NET Developer Portfolio
 
-Welcome to the source code repository of my personal portfolio. This is a high-end, premium developer portfolio website designed to showcase my experience, projects, skills, and certifications as a Backend .NET Developer. It is built using **Next.js**, **GSAP**, and **Framer Motion** to deliver a cutting-edge interactive user experience.
+Welcome to the source code repository of my personal portfolio. This is a high-end, premium developer portfolio website designed to showcase my experience, projects, skills, and achievements as a Backend .NET Developer. It is built using **Next.js**, **three.js**, **GSAP**, and **Framer Motion** to deliver a cutting-edge interactive user experience.
 
 ---
 
 ## ✨ Features & Interactive Details
 
-### 🎨 Visual Aesthetics & Custom Animations
-* **GSAP Typewriter Effect:** Upon loading, my name and job description in the Hero section are revealed via an advanced staggered typewriter character animation.
-* **Animated Handwritten SVG Signature (2026):** The custom signature on the left is rendered as a clean SVG path that realistically draws itself stroke-by-stroke when the page loads, using `GSAP` stroke-dashoffset keyframes, reflecting an authentic handwritten style with the year 2026.
-* **Pulsating Energy Aura Mouse Cursor:** A custom cursor consisting of a sharp tracking core dot and a larger, soft-blurred radial gradient aura (Blue) that dynamically pulses in a breathing keyframe loop and stretches behind cursor movement.
-* **Scroll-Linked Experiences:** Under the **Experience** section, each career entry slides and fades into view one-by-one dynamically as you scroll down, backed by GSAP `ScrollTrigger` bindings.
+### 🧊 3D Scenes
+* **Travelling Graduation Cap:** Rises out of the book at the end of the hero video and follows the visitor down the page, from one `CapStop` to the next, until it lands on my name in the footer.
+* **Clean Architecture Tour (Architecture):** Four nested shells that come apart as you scroll, one layer at a time: API, Infrastructure, Application, Domain. It ends with a dive into the core.
+* **Follow a Request (Architecture):** The e-commerce microservices platform in 3D. Pick what a shopper does and watch the request cross the gateway, services, RabbitMQ and databases.
+* **Graduation Story:** The cap turns to show its gold lettering, then settles on the bound project book.
+* **Fallbacks:** The scenes load only when they are near the screen. Visitors without WebGL or who prefer reduced motion get static layouts.
 
-### 📱 Responsive & Floating Navigation
-* **Persistent Fixed Header:** The main Header (including links, logo, and menu) remains permanently fixed at the top of the screen as you scroll, ensuring easy navigation access at all times.
-* **Floating Hamburger Icon:** The round, glassmorphic Hamburger Menu button on the top-right remains permanently accessible along with the header.
-* **Mobile Ready:** The layout is fully responsive, looking premium on both desktop viewports and simulated mobile devices.
+### 🎨 Visual Aesthetics & Custom Animations
+* **Scroll-Driven Hero Video:** The video plays as you scroll and rewinds as you scroll back, with my name standing behind the person in it. The footage started as a Higgsfield AI clip, then was relit and composited with the book light, the gold dust and the 3D cap. Phones get their own portrait version.
+* **Handwritten Signature Loader:** My signature draws itself in gold while the page loads, then the dark opens onto the hero.
+* **Gold Dust Cursor:** A gold dot that leaves fine gold particles behind it, on mouse and touch.
+* **Scroll-Linked Sections:** Every section has its own entrance: the photo opens like a curtain, career entries swing in around the gold line, project cards stand up in 3D.
+
+### 📱 Responsive Navigation
+* **Fixed Header:** The search and menu buttons stay at the top of the screen on every device. On wide screens the section links sit beside them until you scroll.
+* **Command Palette:** Press `Ctrl+K` (or `Cmd+K`) to jump to a section, open my CV or copy my email.
+* **Mobile Ready:** Phones get the same scenes and animations as desktop.
 
 ### 💼 Professional Assets & Sections
-* **Services:** Detailed overview of backend development specialties, ASP.NET Web APIs, Databases, Clean Code, and System Architectures.
-* **Experience & Certifications:** Structured timeline displaying professional internships (Link Development, route, FODWA, DEPI), Competitive Programming achievements, and link-tracked certificates.
-* **Projects Grid:** Showcases production-ready repositories and features (Clean Architecture, SQL Server optimization, Generic Repository patterns) with live links.
-* **Resume Download:** Direct integration allowing visitors to download my verified CV (`cv.pdf`) directly from the Hero section.
+* **Services:** Backend and microservices architecture, database and performance engineering, and cloud, DevOps and observability.
+* **Experience:** Timeline with company logos (Tawjeh, Fodwa Shop, DEPI, Link Development, Route) that link to each company on LinkedIn.
+* **Achievements:** 2nd place in the DEPI competition, ECPC, and my Computer Science degree.
+* **Projects:** Filter by microservices, Web APIs, MVC or full-stack. Each project opens its details, with links to the code, live demo or Swagger where available.
+* **Resume Download:** Direct integration allowing visitors to open my CV (`cv.pdf`) directly from the Hero section.
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Framework:** Next.js 15+ (App Router)
-* **Styling:** Tailwind CSS (Vanilla configuration)
+* **Framework:** Next.js 16 (App Router, static export) and React 19
+* **Styling:** Tailwind CSS v4
+* **3D:** three.js, React Three Fiber and drei
 * **Animation Suite:**
   * GSAP (GreenSock Animation Platform) + ScrollTrigger
-  * Framer Motion (for Spring-based physics custom cursor)
-* **Icons:** Lucide React & custom SVG packages
+  * Framer Motion (scroll-linked scenes and the custom cursor)
+* **Components:** ui-sdk (dialogs, command palette, toasts)
+* **Icons:** Lucide React and custom SVGs
 
 ---
 
@@ -59,4 +69,11 @@ To build the optimized static production bundle:
 
 ```bash
 npm run build
+```
+
+### ✅ Checks
+
+```bash
+npm run lint
+npm test
 ```
